@@ -1,4 +1,14 @@
-list of dictionaries
+Quiz is an array of Entities. One Entity is a dictionary (key:value).
+
+Possible Entity keys: question, right, wrong.
+
+Question defines prompt for a user.
+
+Right is an array of correct statement(s), can be empty.
+
+Wrong is an array of incorrect statement(s), can be empty.
+
+Example:
 ```javascript
  {
     "question": "XML layout resources can be stored in ____ directory(ies)",
