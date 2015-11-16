@@ -1,3 +1,19 @@
+### Step 3
+
+Witchy layouts.
+
+RecyclerView vs ViewPager.
+
+
+### Step 2
+
+Data representation - Google Forms + spreadsheet. Thx Janice!
+
+Rolling on with questions faster))))
+
+Automation with python.
+
+
 ### Step 1
 
 Activities vs Fragments
