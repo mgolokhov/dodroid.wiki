@@ -12,7 +12,9 @@ So you don't have to begin a new activity to show "results" of original activity
 How does it all work?
 
 First of all fragment could not be used without activity. Fragment is embedded in an activity hosting it.
-You could think of fragment as a subactivity.
+You could think of fragment as a subactivity or mini-activity.
+
+
 
 
 
