@@ -16,7 +16,95 @@ You could think of fragment as a subactivity or mini-activity.
 
 ![Fragment Use](https://cloud.githubusercontent.com/assets/15144425/12613529/6a486b52-c50b-11e5-8184-27ba452e436c.png)
 
+Fragment lifecycle is also attached to activity lifecycle it hosting.
+Let me show you fragment lifecycle from simple to more difficult.
 
+![Fragment lifecycle1](http://developer.android.com/images/fragment_lifecycle.png)
+
+It looks like the activity lifecycle.
+
+![ACtivity lifecycle](http://developer.android.com/images/activity_lifecycle.png)
+
+To be simple fragment has extra callbacks which initialize and connects it to activity.
+
+For example: 
+
+[onCreate()](http://developer.android.com/reference/android/app/Fragment.html#onCreate(android.os.Bundle)) -initialize essential components of the fragment.
+
+[onCreateView()](http://developer.android.com/reference/android/app/Fragment.html#onCreateView(android.view.LayoutInflater, android.view.ViewGroup, android.os.Bundle)) -  creating fragments layout and return it to hosting activity layout.
+
+Fragment is attached to activity so its lifecycle strictly depends on activity state .
+
+![Fragment lifecycle dependency on activity state](http://developer.android.com/images/activity_fragment_lifecycle.png)
+
+Next. Let's look at techniques we could use to place fragment's layout into activity layout.
+We could make it statically or dynamically. 
+
+Statically:
+
+       <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:baselineAligned="false"
+            android:orientation="horizontal" >
+ 
+       <fragment
+            android:id="@+id/titles"
+            android:layout_width="0px"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            class="course.examples.fragments.staticlayout.Fragment1" />
+
+       <fragment
+            android:id="@+id/details"
+            android:layout_width="0px"
+            android:layout_height="match_parent"
+            android:layout_weight="2"
+            class="course.examples.fragments.staticlayout.Fragment2" />
+
+       </LinearLayout>
+
+
+The _class_ attribute in the _fragment_ specifies the Fragment class to instantiate in the layout.
+When the system creates this activity layout, it instantiates each fragment specified in the layout 
+and calls the onCreateView() method for each one, to retrieve each fragment's layout.
+The system inserts the View returned by the fragment directly in place of the <fragment> element.
+
+Dynamically:
+
+       <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+             android:layout_width="match_parent"
+             android:layout_height="match_parent"
+             android:baselineAligned="false"
+             android:orientation="horizontal" >
+
+            <FrameLayout
+                   android:id="@+id/fragment1_container"
+                   android:layout_width="match_parent"
+                   android:layout_height="match_parent" />
+
+             <FrameLayout
+                   android:id="@+id/fragment2_container"
+                   android:layout_width="0dp"
+                   android:layout_height="match_parent" />
+
+       </LinearLayout>
+
+
+At any time while your activity is running, you can add any fragment to your activity layout using ViewGroup.
+You simply need to specify a ViewGroup in which to place the fragment. In my example _ViewGroup_ is _FrameLayout_.
+To  add, remove, or replace a fragment you must use APIs from FragmentTransaction. You can get an instance of FragmentTransaction from your Activity like this:
+
+        //Get a reference to the FragmentManager
+		mFragmentManager = getFragmentManager();
+
+	    //Start a new FragmentTransaction
+		FragmentTransaction fragmentTransaction = mFragmentManager.beginTransaction();
+
+
+Now let's discuss integration between fragments and activity that contains it. 
+First of all we could  access the Activity instance with getActivity() and easily 
+perform tasks such as find a view in the activity layout:
 
 
 
