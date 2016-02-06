@@ -6,5 +6,9 @@ What's about configuration change?
 
 Headless fragments?
 
+-------------------
+
+setRetainInstance(true) can only be used with fragments not in the back stack
+
 
 
