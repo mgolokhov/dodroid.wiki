@@ -5,6 +5,8 @@ https://github.com/pedrovgs/EffectiveAndroidUI/
 [Rallat: Project shows how to apply MVP and Clean architecture on an Android app]
 (https://github.com/rallat/effectiveandroid)
 
+http://tech.vg.no/2015/07/17/android-databinding-goodbye-presenter-hello-viewmodel/
+
 [Rallat: How to apply MVP and Clean architecture on an Android app (video)]
 (https://vimeo.com/144678505)
 
