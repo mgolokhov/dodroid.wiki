@@ -69,6 +69,28 @@ The _class_ attribute in the _fragment_ specifies the Fragment class to instanti
 When the system creates this activity layout, it instantiates each fragment specified in the layout 
 and calls the onCreateView() method for each one, to retrieve each fragment's layout.
 The system inserts the View returned by the fragment directly in place of the <fragment> element.
+Let's watch callbacks of fragments and hosting activity in case of static fragments:
+
+         D/myLogs: Fragment1 onAttach
+         D/myLogs: Fragment1 onCreate
+         D/myLogs: Fragment1 onCreateView
+         D/myLogs: Fragment2 onAttach
+         D/myLogs: Fragment2 onCreate
+         D/myLogs: Fragment2 onCreateView
+         D/myLogs: MainActivity onCreate
+         D/myLogs: Fragment1 onActivityCreated
+         D/myLogs: Fragment2 onActivityCreated
+         D/myLogs: MainActivity onStart
+         D/myLogs: Fragment1 onStart
+         D/myLogs: Fragment2 onStart
+         D/myLogs: MainActivity onResume
+         D/myLogs: Fragment1 onResume
+         D/myLogs: Fragment2 onResume
+
+It shows us that at first Fragments are initialized. Each fragment return its piece of layout to hosting activity layout.
+Then after we got all fragment's layouts activity is started.
+
+[Source](https://github.com/aleontsev/static_fragments)
 
 Dynamically:
 
@@ -105,7 +127,6 @@ To  add, remove, or replace a fragment you must use APIs from FragmentTransactio
 Now let's discuss integration between fragments and activity that contains it. 
 First of all we could  access the Activity instance with getActivity() and easily 
 perform tasks such as find a view in the activity layout:
-
 
 
 
