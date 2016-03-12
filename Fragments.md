@@ -37,6 +37,11 @@ Fragment is attached to activity so its lifecycle strictly depends on activity s
 
 ![Fragment lifecycle dependency on activity state](http://developer.android.com/images/activity_fragment_lifecycle.png)
 
+If you waner research lifecycle relationship of activity and fragments more closely watch this daigram:
+
+![Lifecycle Diagram](https://github.com/xxv/android-lifecycle/raw/master/complete_android_fragment_lifecycle.png)
+[SourceCode](https://github.com/xxv/android-lifecycle)
+
 Next. Let's look at techniques we could use to place fragment's layout into activity layout.
 We could make it statically or dynamically. 
 
@@ -172,7 +177,7 @@ What if we waner fragment share events with the hosting activity?
 How to make it better? And don't forget our fragments should be reusable in other activities.
 
 First implementation you think is just to get hosting activity and call methods you need.
-But what about fragment's reusability? Using your fragment in other activities obliged you to change fragment's methods for each new hosting activity.So what can we do to make it all more positive?
+But what about fragment's reusability? Using your fragment in other activities obliged you to change fragment's methods for each new hosting activity. Two Fragments should never communicate directly. So what can we do to make it all more positive?
 
 We could use Interface to interact with hosting activity and other fragments in it.
 In some cases, you might need a fragment to share events with the activity. A good way to do that is to define a callback interface inside the fragment and require that the host activity implement it. When the activity receives a callback through the interface, it can share the information with other fragments in the layout as necessary.
@@ -246,3 +251,8 @@ Then our hosting activity implements this interface:
 
 
 [SourceCode](https://github.com/aleontsev/Fragments_Interface)
+
+Sometimes it is needed to save fragment state. You might want to call [addToBackStack()](http://developer.android.com/reference/android/app/FragmentTransaction.html#addToBackStack(java.lang.String)), in order to add the transaction to a back stack of fragment transactions. This back stack is managed by the activity and allows the user to return to the previous fragment state, by pressing the Back button. You can save the state during the fragment's onSaveInstanceState() callback and restore it during either onCreate(), onCreateView(), or onActivityCreated().
+
+
+
