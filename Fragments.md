@@ -256,3 +256,6 @@ Sometimes it is needed to save fragment state. You might want to call [addToBack
 
 Also it would be great for you to read an [article](https://corner.squareup.com/2014/10/advocating-against-android-fragments.html) about possible problems with fragments.
 But every question raised in this article could be solved using standard methods.
+
+P.S.
+To be simple fragments are mini-activities which allows more effectively use the space of large screens.
