@@ -157,9 +157,92 @@ I simply add then delete 2 fragments dynamically:
 [SourceCode](https://github.com/aleontsev/dynamic_fragments)
 
 Now let's discuss integration between fragments and activity that contains it. 
-First of all we could  access the Activity instance with getActivity() and easily 
+
+First of all we could  access the hosting Activity instance with getActivity() from current fragment and easily 
 perform tasks such as find a view in the activity layout:
+       
+          View listView = getActivity().findViewById(R.id.list);
+
+Likewise you could call fragment methods by using FragmentManager() class:
+
+          ExampleFragment Fragment1 = (ExampleFragment) getFragmentManager().findFragmentById(R.id.example_fragment);
+          Fragment1.GoParty();  
+
+What if we waner fragment share events with the hosting activity?
+How to make it better? And don't forget our fragments should be reusable in other activities.
+
+First implementation you think is just to get hosting activity and call methods you need.
+But what about fragment's reusability? Using your fragment in other activities obliged you to change fragment's methods for each new hosting activity.So what can we do to make it all more positive?
+
+We could use Interface to interact with hosting activity and other fragments in it.
+In some cases, you might need a fragment to share events with the activity. A good way to do that is to define a callback interface inside the fragment and require that the host activity implement it. When the activity receives a callback through the interface, it can share the information with other fragments in the layout as necessary.
+Let's say we have two fragments TitlesFragment and QuotesFragment. Clicking on one of the titles in TitlesFragment we
+got Quote using QuotesFragment. And Let's say hosting activity is QuoteViewerActivity.
+
+   public class TitlesFragment extends ListFragment {
+	   private ListSelectionListener mListener = null;
+	   private static final String TAG = "TitlesFragment";
+
+	   // Callback interface that allows this Fragment to notify the QuoteViewerActivity when  
+	   // user clicks on a List Item  
+	   public interface ListSelectionListener {
+		   public void onListSelection(int index);
+	   }
+
+	   // Called when the user selects an item from the List
+	   @Override
+	   public void onListItemClick(ListView l, View v, int pos, long id) {
+
+		   // Indicates the selected item has been checked
+		   getListView().setItemChecked(pos, true);
+		
+		   // Inform the QuoteViewerActivity that the item in position pos has been selected
+		   mListener.onListSelection(pos);
+	   }
+	
+	   @Override
+	   public void onAttach(Activity activity) {
+		   super.onAttach(activity);
+		   try {
+
+			   // Set the ListSelectionListener for communicating with the QuoteViewerActivity
+			   mListener = (ListSelectionListener) activity;
+		
+		   } catch (ClassCastException e) {
+			   throw new ClassCastException(activity.toString()
+				   	   + " must implement OnArticleSelectedListener");
+		   }
+	   }
+
+           ......... 
+   }
 
 
+So here in _TitlesFragment_ we declare  _ListSelectionListener_ interface and checking in OnAttach() method if hosting Activity _QuoteViewerActivity_ implements it.
+
+Then our hosting activity implements this interface:
+
+   public class QuoteViewerActivity extends Activity implements
+   		   ListSelectionListener {
+
+	   public static String[] mTitleArray;
+	   public static String[] mQuoteArray;
+	   private QuotesFragment mDetailsFragment;
+
+	   private static final String TAG = "QuoteViewerActivity";
+
+           ....................................
+	   // Called when the user selects an item in the TitlesFragment
+	   @Override
+	   public void onListSelection(int index) {
+		   if (mDetailsFragment.getShownIndex() != index) {
+
+			   // Tell the QuoteFragment to show the quote string at position index
+			   mDetailsFragment.showQuoteAtIndex(index);
+		   }
+	   }
+          ...................................
+   }
 
 
+[SourceCode]()
