@@ -254,5 +254,5 @@ Then our hosting activity implements this interface:
 
 Sometimes it is needed to save fragment state. You might want to call [addToBackStack()](http://developer.android.com/reference/android/app/FragmentTransaction.html#addToBackStack(java.lang.String)), in order to add the transaction to a back stack of fragment transactions. This back stack is managed by the activity and allows the user to return to the previous fragment state, by pressing the Back button. You can save the state during the fragment's onSaveInstanceState() callback and restore it during either onCreate(), onCreateView(), or onActivityCreated().
 
-
-
+Also it would be great for you to read an [article](https://corner.squareup.com/2014/10/advocating-against-android-fragments.html) about possible problems with fragments.
+But every question raised in this article could be solved using standard methods.
