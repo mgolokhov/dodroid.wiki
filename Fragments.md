@@ -90,7 +90,7 @@ Let's watch callbacks of fragments and hosting activity in case of static fragme
 It shows us that at first Fragments are initialized. Each fragment return its piece of layout to hosting activity layout.
 Then after we got all fragment's layouts activity is started.
 
-[Source](https://github.com/aleontsev/static_fragments)
+[SourceCode](https://github.com/aleontsev/static_fragments)
 
 Dynamically:
 
@@ -114,15 +114,47 @@ Dynamically:
 
 
 At any time while your activity is running, you can add any fragment to your activity layout using ViewGroup.
-You simply need to specify a ViewGroup in which to place the fragment. In my example _ViewGroup_ is _FrameLayout_.
+You simply need to specify one of the FrameLayouts declared in activity's layout in which to place the fragment.
 To  add, remove, or replace a fragment you must use APIs from FragmentTransaction. You can get an instance of FragmentTransaction from your Activity like this:
 
         //Get a reference to the FragmentManager
 		mFragmentManager = getFragmentManager();
 
-	    //Start a new FragmentTransaction
+        //Start a new FragmentTransaction
 		FragmentTransaction fragmentTransaction = mFragmentManager.beginTransaction();
 
+You can then add a fragment using the add() method, specifying the fragment to add and the view in which to insert it. 
+
+          ExampleFragment fragment = new ExampleFragment();
+          fragmentTransaction.add(R.id.fragment_container, fragment);
+          fragmentTransaction.commit();
+
+Now let's monitor callback sequence of fragments and hosting activity in this case.
+I simply add then delete 2 fragments dynamically:
+
+           D/myLogs: MainActivity onCreate
+           D/myLogs: MainActivity onStart
+           D/myLogs: MainActivity onResume
+           D/myLogs: Fragment1 onCreate
+           D/myLogs: Fragment1 onActivityCreated
+           D/myLogs: Fragment1 onStart
+           D/myLogs: Fragment1 onResume
+           D/myLogs: Fragment2 onCreate
+           D/myLogs: Fragment2 onActivityCreated
+           D/myLogs: Fragment2 onStart
+           D/myLogs: Fragment2 onResume
+           D/myLogs: Fragment1 onPause
+           D/myLogs: Fragment1 onStop
+           D/myLogs: Fragment1 onDestroyView
+           D/myLogs: Fragment1 onDestroy
+           D/myLogs: Fragment1 onDetach
+           D/myLogs: Fragment2 onPause
+           D/myLogs: Fragment2 onStop
+           D/myLogs: Fragment2 onDestroyView
+           D/myLogs: Fragment2 onDestroy
+           D/myLogs: Fragment2 onDetach
+
+[SourceCode](https://github.com/aleontsev/dynamic_fragments)
 
 Now let's discuss integration between fragments and activity that contains it. 
 First of all we could  access the Activity instance with getActivity() and easily 
