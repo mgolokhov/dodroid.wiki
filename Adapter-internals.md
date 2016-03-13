@@ -33,6 +33,16 @@ There are two sub-interfaces of Adapter: ListAdapter and SpinnerAdapter, which "
 </tr>
 </table>
 
+What's about other adapters? In general, they provide even more convenience (less code), but may expect specific views and data types.
+
+An ArrayAdapter is an adapter backed by an array of objects. It links the array to the Adapter View.
+The default ArrayAdapter converts an array item into a String object putting it into a TextView. The text view is then displayed in the AdapterView (e.g. a ListView).
+When you create the adapter, you need to supply the layout for displaying each array string. You can define your own or use one of Android’s, such as: [android.R.layout.simple_list_item_1](https://android.googlesource.com/platform/frameworks/base.git/+/android-6.0.1_r22/core/res/res/layout/simple_list_item_1.xml).
+
+The SimpleAdapter links static data to views defined in a layout file. You specify the data as an ArrayList of Maps. Each entry in the ArrayList will display as a row in a list.
+
+The CursorAdapter (and its subclass the SimpleCursorAdapter) utilizes an Android Cursor (often from an SQLite database or ContentProvider) to provide the data set for the Adapter.
+
 
 ## References
 
