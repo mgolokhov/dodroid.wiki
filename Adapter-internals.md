@@ -10,7 +10,7 @@ In other words the adapter transforms your objects to something that can be view
 
 When you dig deeper into the API, you'll realise there are quite a few Adapter interfaces, abstract classes and implemented classes and it's a good idea to analyse it in conjunction with AdapterView hierarchy.
 
-<img src=https://cloud.githubusercontent.com/assets/294512/13728696/bb4b6f78-e931-11e5-8332-5c929153387a.png width=400/><img src=https://cloud.githubusercontent.com/assets/294512/13730271/0dfcb450-e95c-11e5-9f31-8c9b344aa53c.png width=400/>
+<img src=https://cloud.githubusercontent.com/assets/294512/13728696/bb4b6f78-e931-11e5-8332-5c929153387a.png width=350/><img src=https://cloud.githubusercontent.com/assets/294512/13730271/0dfcb450-e95c-11e5-9f31-8c9b344aa53c.png width=350/>
 
 _View full-sized images of_ [Adapter](https://cloud.githubusercontent.com/assets/294512/13728696/bb4b6f78-e931-11e5-8332-5c929153387a.png) / [AdapterView](https://cloud.githubusercontent.com/assets/294512/13730271/0dfcb450-e95c-11e5-9f31-8c9b344aa53c.png) _hierarchy_
 
